@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>网盘资源管理系统</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>网盘资源管理系统</h1>
+        
+        <!-- 用户认证区域 -->
+        <div class="auth-container" id="auth-container">
+            <h2>用户登录</h2>
+            <form id="login-form">
+                <input type="text" id="username" placeholder="用户名" required>
+                <input type="password" id="password" placeholder="密码" required>
+                <button type="submit">登录</button>
+                <p>还没有账号？<a href="#" onclick="showRegisterForm()">注册</a></p>
+            </form>
+        </div>
+        
+        <div class="register-container" id="register-container" style="display: none;">
+            <h2>用户注册</h2>
+            <form id="register-form">
+                <input type="text" id="reg-username" placeholder="用户名" required>
+                <input type="password" id="reg-password" placeholder="密码" required>
+                <select id="reg-role" required>
+                    <option value="user">普通用户</option>
+                    <option value="admin">管理员</option>
+                </select>
+                <button type="submit">注册</button>
+                <p>已有账号？<a href="#" onclick="showLoginForm()">登录</a></p>
+            </form>
+        </div>
+        
+        <!-- 图书管理区域 -->
+        <div class="main-content" id="main-content" style="display: none;">
+            <div class="user-info" id="user-info"></div>
+            
+            <div class="form-container">
+                <h2>添加图书</h2>
+                <form id="book-form">
+                    <input type="text" id="title" placeholder="书名" required>
+                    <input type="text" id="author" placeholder="作者" required>
+                    <input type="number" id="year" placeholder="出版年份" required>
+                    <button type="submit">添加</button>
+                </form>
+            </div>
+            
+            <div class="books-container">
+                <h2>图书列表</h2>
+                <div id="books-list"></div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
